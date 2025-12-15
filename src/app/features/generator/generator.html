@@ -1,0 +1,48 @@
+<div class="generator-card">
+  <h2 class="title">AI Presentation Generator</h2>
+
+  <form class="generator-form" (submit)="submit(); $event.preventDefault()">
+    <label for="prompt" class="label">Descreva o tema da apresentação</label>
+
+    <textarea
+      id="prompt"
+      class="prompt"
+      [(ngModel)]="prompt"
+      name="prompt"
+      rows="4"
+      placeholder="Ex: Estratégia de marketing para lançamento de produto em 2025"
+      aria-label="Descrição do tema"
+    ></textarea>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit" [disabled]="isLoading()">
+        Gerar apresentação
+      </button>
+      <button class="btn btn-ghost" type="button" (click)="prompt = ''" [disabled]="isLoading()">
+        Limpar
+      </button>
+    </div>
+  </form>
+
+  @switch (status()) { @case ('idle') {
+  <p class="status">💡 Descreva o tema e clique em gerar.</p>
+  } @case ('loading') {
+  <div class="status">
+    <div class="spinner" aria-hidden="true"></div>
+    <span>⏳ Gerando apresentação, aguarde...</span>
+  </div>
+  } @case ('error') {
+  <div class="error">❌ {{ errorMessage() }}</div>
+  <div class="actions" style="margin-top: 10px">
+    <button class="btn btn-ghost" (click)="reset()">Tentar novamente</button>
+  </div>
+  } @case ('success') {
+  <div class="status">✅ Apresentação gerada com sucesso!</div>
+  <div style="margin: 10px 0">
+    <a class="btn btn-ghost" [href]="downloadUrl()" download>⬇ Baixar apresentação</a>
+  </div>
+  <div class="actions">
+    <button class="btn btn-ghost" (click)="reset()">Gerar outra</button>
+  </div>
+  } }
+</div>
